@@ -1,0 +1,196 @@
+{
+  "@@locale": "es",
+
+  "appName": "Semáforo Respiratorio",
+  "appTagline": "Crecer protegido.",
+
+  "actionContinue": "Continuar",
+  "actionBack": "Atrás",
+  "actionStart": "Comenzar",
+  "actionClose": "Cerrar",
+  "actionCancel": "Cancelar",
+  "actionGoHome": "Ir al inicio",
+  "actionRetry": "Reintentar",
+  "actionSettings": "Abrir ajustes",
+  "comingSoon": "En preparación",
+
+  "navHome": "Inicio",
+  "navTrafficLight": "Semáforo",
+  "navLearn": "Aprender",
+  "navFamily": "Familia",
+
+  "onboardingWelcomeEyebrow": "CRECER PROTEGIDO",
+  "onboardingWelcomeTitle": "Cada respiro cuenta",
+  "onboardingWelcomeBody": "Semáforo Respiratorio acompaña a familias con niños y niñas de 0 a 59 meses con información clara para cuidar su salud respiratoria.",
+  "onboardingWelcomeIllustrationSemantics": "Ilustración de ondas suaves que representan la respiración.",
+
+  "onboardingSemaphoreEyebrow": "UNA GUÍA PARA ACTUAR",
+  "onboardingSemaphoreTitle": "Aprende a reconocer las señales",
+  "onboardingSemaphoreBody": "El semáforo respiratorio organiza la información en tres niveles: prevención, evaluación oportuna y emergencia. Una guía sencilla para actuar con calma.",
+  "onboardingSemaphoreIllustrationSemantics": "Ilustración de un semáforo respiratorio con tres niveles de color.",
+
+  "onboardingPrivacyEyebrow": "SIN CUENTAS NI REGISTRO",
+  "onboardingPrivacyTitle": "Privacidad desde el primer paso",
+  "onboardingPrivacyBody": "Puedes usar la aplicación sin crear una cuenta. En esta etapa solo guardamos tus preferencias de uso en el dispositivo. Todavía no se solicitan datos de niños o niñas.",
+  "onboardingPrivacyIllustrationSemantics": "Ilustración de una familia protegida por un arco.",
+  "onboardingAcknowledgment": "Entiendo que esta aplicación es educativa y no reemplaza la valoración de un profesional de salud.",
+  "onboardingAcknowledgmentRequired": "Marca la casilla para continuar.",
+  "onboardingSaveError": "No pudimos guardar tu avance. Inténtalo de nuevo.",
+  "onboardingStepLabel": "Paso {current} de {total}",
+  "@onboardingStepLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+
+  "dashboardMorning": "Buenos días",
+  "dashboardAfternoon": "Buenas tardes",
+  "dashboardEvening": "Buenas noches",
+  "dashboardSubtitle": "Acompaña cada respiro de tu familia.",
+  "dashboardSemaphoreEyebrow": "SEMÁFORO RESPIRATORIO",
+  "dashboardSemaphoreTitle": "Aprende a reconocer las señales",
+  "dashboardSemaphoreBody": "Una guía clara para saber cuándo buscar ayuda.",
+  "dashboardSemaphoreCta": "Conocer el semáforo",
+  "dashboardSemaphoreGreen": "Prevención",
+  "dashboardSemaphoreYellow": "Evaluación",
+  "dashboardSemaphoreRed": "Emergencia",
+  "dashboardSemaphoreIllustrationSemantics": "Ilustración del semáforo respiratorio.",
+  "dashboardChildCardTitle": "Tu familia, en un solo lugar",
+  "dashboardChildCardBody": "Los perfiles de niños y niñas llegarán en la siguiente etapa. Aquí podrás reunir vacunas, crecimiento y recordatorios.",
+  "dashboardChildCardBadge": "Próxima etapa",
+  "dashboardRouteTitle": "Tu ruta de cuidado",
+  "dashboardRouteSubtitle": "Herramientas pensadas para acompañar cada etapa.",
+  "dashboardTrustTitle": "Un espacio seguro para aprender",
+  "dashboardTrustNoAccount": "Sin cuentas ni registro",
+  "dashboardTrustOffline": "Funciona sin conexión",
+  "dashboardTrustPreferences": "Tus preferencias se quedan en tu dispositivo",
+  "dashboardTrustEducation": "Información educativa, no diagnósticos",
+
+  "safetyDisclaimerTitle": "Importante",
+  "safetyDisclaimerBody": "Esta aplicación es educativa y no diagnostica enfermedades. No reemplaza la valoración de un profesional de salud. Ante una señal de alarma, acude de inmediato a un servicio de salud.",
+
+  "trafficTitle": "Semáforo respiratorio",
+  "trafficSubtitle": "Reconoce el nivel de atención que corresponde a cada situación.",
+  "trafficPreviewBadge": "Vista educativa",
+  "trafficPreviewNote": "La evaluación detallada de señales y las referencias clínicas se incorporarán con contenido validado en una próxima etapa.",
+  "trafficGreenTitle": "Verde · Prevención",
+  "trafficGreenBody": "Hábitos protectores para mantener las vías respiratorias saludables y reducir riesgos.",
+  "trafficYellowTitle": "Amarillo · Evaluación oportuna",
+  "trafficYellowBody": "Situaciones que requieren consultar con un profesional de salud sin esperar a que empeoren.",
+  "trafficRedTitle": "Rojo · Emergencia",
+  "trafficRedBody": "Señales de peligro que requieren atención médica inmediata.",
+  "trafficActionTitle": "Cómo usar esta guía",
+  "trafficActionOneTitle": "Observa",
+  "trafficActionOneBody": "Presta atención a cómo respira y cómo se comporta el niño o la niña.",
+  "trafficActionTwoTitle": "Compara",
+  "trafficActionTwoBody": "Revisa si la situación se parece más a la prevención, a la evaluación o a la emergencia.",
+  "trafficActionThreeTitle": "Actúa",
+  "trafficActionThreeBody": "Si algo te preocupa, busca orientación profesional. En una emergencia, no esperes.",
+
+  "learnTitle": "Escuela para padres",
+  "learnSubtitle": "Guías breves para cuidar la salud respiratoria de tu familia.",
+  "learnEmptyTitle": "Estamos preparando la biblioteca",
+  "learnEmptyBody": "Organizamos contenido sobre prevención respiratoria, lactancia, higiene, ventilación del hogar y cuidado general. Cada material incluirá su fuente y fecha cuando esté disponible.",
+  "learnTopicsTitle": "Temas que encontrarás",
+  "learnTopicPneumonia": "Neumonía infantil",
+  "learnTopicInfections": "Infecciones respiratorias",
+  "learnTopicBreastfeeding": "Lactancia materna",
+  "learnTopicHygiene": "Higiene y lavado de manos",
+  "learnTopicVentilation": "Ventilación del hogar",
+  "learnTopicVaccination": "Vacunación",
+  "learnTopicDevelopment": "Crecimiento y desarrollo",
+  "learnSourceNote": "El contenido educativo se incorporará de forma gradual y con fuentes verificables.",
+  "learnCta": "Explorar el semáforo",
+  "learnIllustrationSemantics": "Ilustración de un libro abierto con hojas y formas suaves.",
+
+  "familyTitle": "Tu familia",
+  "familySubtitle": "Un espacio privado para acompañar a cada niño o niña.",
+  "familyEmptyTitle": "Perfiles en preparación",
+  "familyEmptyBody": "En la siguiente etapa podrás crear un perfil por niño o niña y reunir su historial de vacunas, crecimiento y recordatorios.",
+  "familyPrivacyTitle": "Todavía no se solicitan datos personales",
+  "familyPrivacyBody": "En esta etapa la aplicación solo guarda tus preferencias en el dispositivo. Los datos de menores se incorporarán con controles de privacidad en la siguiente etapa.",
+  "familyBadge": "Próxima etapa",
+  "familyIllustrationSemantics": "Ilustración de dos siluetas bajo un arco protector.",
+
+  "moduleVaccinationTitle": "Vacunas",
+  "moduleVaccinationDescription": "Calendario, dosis aplicadas y próximas vacunas.",
+  "moduleDigitalCardTitle": "Tarjeta de vacunación",
+  "moduleDigitalCardDescription": "Un registro personal complementario de vacunas.",
+  "moduleGrowthTitle": "Crecimiento",
+  "moduleGrowthDescription": "Peso, talla y evolución a lo largo del tiempo.",
+  "moduleRiskFactorsTitle": "Riesgos del hogar",
+  "moduleRiskFactorsDescription": "Humo, ventilación y hábitos que protegen.",
+  "moduleRemindersTitle": "Recordatorios",
+  "moduleRemindersDescription": "Avisos para vacunas y controles de salud.",
+  "moduleHealthCentersTitle": "Centros de salud",
+  "moduleHealthCentersDescription": "Opciones de atención en Tarija.",
+  "moduleParentSchoolTitle": "Escuela para padres",
+  "moduleParentSchoolDescription": "Guías breves para el cuidado respiratorio.",
+  "moduleMultimediaTitle": "Biblioteca multimedia",
+  "moduleMultimediaDescription": "Videos, audios y materiales para aprender.",
+  "moduleOfficialSearchTitle": "Búsqueda oficial",
+  "moduleOfficialSearchDescription": "Recursos educativos de fuentes oficiales.",
+  "modulePassportTitle": "Pasaporte preventivo",
+  "modulePassportDescription": "Un resumen profesional del cuidado de tu hijo o hija.",
+
+  "modulePreviewBadge": "En preparación",
+  "modulePreviewBody": "Estamos preparando esta sección con el cuidado que tu familia merece. Se habilitará en una próxima actualización.",
+  "modulePreviewIncludes": "Qué encontrarás aquí",
+  "modulePreviewSafety": "Mientras tanto, puedes consultar la guía educativa del semáforo respiratorio.",
+  "modulePreviewCta": "Ver el semáforo",
+
+  "settingsTitle": "Ajustes",
+  "settingsAppearanceTitle": "Apariencia",
+  "settingsAppearanceSubtitle": "Elige cómo se ve la aplicación.",
+  "settingsThemeSystem": "Sistema",
+  "settingsThemeSystemDescription": "Sigue el tema del dispositivo.",
+  "settingsThemeLight": "Claro",
+  "settingsThemeLightDescription": "Fondos cálidos y luminosos.",
+  "settingsThemeDark": "Oscuro",
+  "settingsThemeDarkDescription": "Descanso visual en ambientes con poca luz.",
+  "settingsLanguageTitle": "Idioma",
+  "settingsLanguageSubtitle": "La interfaz está disponible en español.",
+  "settingsSpanish": "Español (Bolivia)",
+  "settingsSpanishDescription": "Idioma activo.",
+  "settingsQuechua": "Quechua",
+  "settingsQuechuaPending": "En validación",
+  "settingsQuechuaDescription": "Se habilitará después de la validación lingüística y médica.",
+  "settingsPrivacyTitle": "Privacidad en esta etapa",
+  "settingsPrivacyBody": "No se solicitan datos de niños o niñas. Solo guardamos en tu dispositivo el avance del onboarding, el tema y el idioma. No se envía información a servidores.",
+  "settingsScopeTitle": "Alcance de la aplicación",
+  "settingsScopeBody": "Semáforo Respiratorio ofrece información educativa. No diagnostica ni descarta enfermedades y no reemplaza la atención de un profesional de salud.",
+  "settingsAboutTitle": "Acerca de",
+  "settingsAboutBody": "Una aplicación educativa para familias con niños y niñas de 0 a 59 meses. Crecer protegido.",
+  "settingsVersionLabel": "Versión",
+  "settingsNoAccount": "No se requiere cuenta.",
+
+  "errorTitle": "No encontramos esta pantalla",
+  "errorBody": "Puedes volver al inicio y continuar.",
+
+  "semanticsBrandMark": "Semáforo Respiratorio",
+  "semanticsBack": "Volver",
+  "semanticsOpenModule": "Abrir {module}",
+  "@semanticsOpenModule": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "semanticsStepProgress": "Paso {current} de {total}",
+  "@semanticsStepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
+}
