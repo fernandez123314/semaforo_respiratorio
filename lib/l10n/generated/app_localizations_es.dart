@@ -31,6 +31,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get actionCancel => 'Cancelar';
 
   @override
+  String get actionAccept => 'Aceptar';
+
+  @override
   String get actionGoHome => 'Ir al inicio';
 
   @override
@@ -90,7 +93,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardingPrivacyBody =>
-      'Puedes usar la aplicación sin crear una cuenta. En esta etapa solo guardamos tus preferencias de uso en el dispositivo. Todavía no se solicitan datos de niños o niñas.';
+      'Puedes usar la aplicación sin crear una cuenta. Los perfiles que crees se guardan solo en este dispositivo y no se envían a servidores.';
 
   @override
   String get onboardingPrivacyIllustrationSemantics =>
@@ -156,10 +159,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dashboardChildCardBody =>
-      'Los perfiles de niños y niñas llegarán en la siguiente etapa. Aquí podrás reunir vacunas, crecimiento y recordatorios.';
+      'Crea el perfil del cuidador y agrega a los niños y niñas de tu familia. Todo se guarda en este dispositivo.';
 
   @override
-  String get dashboardChildCardBadge => 'Próxima etapa';
+  String get dashboardChildCardBadge => 'Perfiles locales';
+
+  @override
+  String get dashboardFamilyCta => 'Configurar familia';
+
+  @override
+  String get dashboardFamilyActiveBadge => 'Perfil activo';
+
+  @override
+  String get dashboardFamilyAddChild => 'Agregar niño o niña';
+
+  @override
+  String get dashboardFamilyError =>
+      'No pudimos cargar los perfiles. Intenta de nuevo.';
 
   @override
   String get dashboardRouteTitle => 'Tu ruta de cuidado';
@@ -179,7 +195,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dashboardTrustPreferences =>
-      'Tus preferencias se quedan en tu dispositivo';
+      'Tus datos se quedan en tu dispositivo';
 
   @override
   String get dashboardTrustEducation =>
@@ -305,28 +321,439 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get familySubtitle =>
-      'Un espacio privado para acompañar a cada niño o niña.';
+      'Administra los perfiles de tu familia en este dispositivo.';
 
   @override
-  String get familyEmptyTitle => 'Perfiles en preparación';
+  String get familyLoading => 'Cargando tu familia...';
 
   @override
-  String get familyEmptyBody =>
-      'En la siguiente etapa podrás crear un perfil por niño o niña y reunir su historial de vacunas, crecimiento y recordatorios.';
+  String get familyChildrenSectionTitle => 'Niños y niñas';
 
   @override
-  String get familyPrivacyTitle => 'Todavía no se solicitan datos personales';
+  String get familyChildrenSectionSubtitle =>
+      'Selecciona un perfil para verlo o edítalo cuando lo necesites.';
+
+  @override
+  String get familyAddChild => 'Agregar';
+
+  @override
+  String get familyNoGuardianTitle => 'Comienza con tu perfil';
+
+  @override
+  String get familyNoGuardianBody =>
+      'Crea un perfil local para organizar la información de tu familia. No necesitas una cuenta ni conexión a internet.';
+
+  @override
+  String get familyNoGuardianCta => 'Crear perfil del cuidador';
+
+  @override
+  String get familyGuardianRole => 'Cuidador principal';
+
+  @override
+  String get familyGuardianLocal => 'Perfil local';
+
+  @override
+  String get familyEditGuardian => 'Editar perfil del cuidador';
+
+  @override
+  String get familyChildrenEmptyTitle => 'Aún no hay perfiles';
+
+  @override
+  String get familyChildrenEmptyBody =>
+      'Agrega a un niño o niña para comenzar a organizar su información.';
+
+  @override
+  String get familyAddFirstChild => 'Agregar el primer perfil';
+
+  @override
+  String get familyActiveChild => 'Perfil activo';
+
+  @override
+  String get familySelectChild => 'Seleccionar';
+
+  @override
+  String familyChildSelected(String name) {
+    return 'Ahora ves el perfil de $name.';
+  }
+
+  @override
+  String get familyEditProfile => 'Editar';
+
+  @override
+  String get familyDeleteProfile => 'Eliminar';
+
+  @override
+  String get familyDeleteTitle => 'Eliminar perfil';
+
+  @override
+  String familyDeleteBody(String name) {
+    return 'Se eliminará el perfil de $name y su foto de este dispositivo. Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get familyDeleteConfirm => 'Eliminar perfil';
+
+  @override
+  String get familyDeleteSuccess => 'El perfil se eliminó.';
+
+  @override
+  String get familySaveSuccess => 'Los cambios se guardaron.';
+
+  @override
+  String get familyCreateSuccess => 'El perfil se creó.';
+
+  @override
+  String get familyErrorTitle => 'No pudimos cargar tu familia';
+
+  @override
+  String get familyErrorBody =>
+      'Intenta de nuevo. Los datos guardados en este dispositivo no se modificaron.';
+
+  @override
+  String get familyPrivacyTitle => 'Solo en este dispositivo';
 
   @override
   String get familyPrivacyBody =>
-      'En esta etapa la aplicación solo guarda tus preferencias en el dispositivo. Los datos de menores se incorporarán con controles de privacidad en la siguiente etapa.';
+      'Los perfiles del cuidador y de los niños o niñas se guardan localmente y no se envían a servidores.';
 
   @override
-  String get familyBadge => 'Próxima etapa';
+  String get familyBadge => 'Solo en este dispositivo';
+
+  @override
+  String get familyNoAccount => 'Sin cuentas ni registro';
 
   @override
   String get familyIllustrationSemantics =>
       'Ilustración de dos siluetas bajo un arco protector.';
+
+  @override
+  String familyAvatarSemantics(String name) {
+    return 'Foto de $name';
+  }
+
+  @override
+  String get familyUninstallNote =>
+      'Si desinstalas la aplicación, es posible que estos perfiles se pierdan.';
+
+  @override
+  String ageDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '1 día',
+      zero: 'Recién nacido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ageMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meses',
+      one: '1 mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ageYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count años',
+      one: '1 año',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ageYearsMonths(int years, int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years años',
+      one: '1 año',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months meses',
+      one: '1 mes',
+    );
+    return '$_temp0 y $_temp1';
+  }
+
+  @override
+  String get guardianFormCreateTitle => 'Tu perfil';
+
+  @override
+  String get guardianFormEditTitle => 'Editar perfil';
+
+  @override
+  String get guardianFormSubtitle =>
+      'Este perfil te identifica como cuidador principal en este dispositivo.';
+
+  @override
+  String get guardianFormIntroTitle => 'Un perfil local';
+
+  @override
+  String get guardianFormIntroBody =>
+      'No pedimos correo, teléfono, documentos ni una cuenta.';
+
+  @override
+  String get guardianFormFirstName => 'Nombre';
+
+  @override
+  String get guardianFormLastName => 'Apellido';
+
+  @override
+  String get guardianFormFirstNameHint => 'Ej. María';
+
+  @override
+  String get guardianFormLastNameHint => 'Ej. Quispe';
+
+  @override
+  String get guardianFormSave => 'Guardar perfil';
+
+  @override
+  String get guardianFormSaving => 'Guardando...';
+
+  @override
+  String get guardianFormError =>
+      'No pudimos guardar el perfil. Inténtalo de nuevo.';
+
+  @override
+  String get guardianValidationFirstNameRequired => 'Ingresa el nombre.';
+
+  @override
+  String get guardianValidationLastNameRequired => 'Ingresa el apellido.';
+
+  @override
+  String get guardianValidationNameTooShort =>
+      'Debe tener al menos 2 caracteres.';
+
+  @override
+  String get guardianValidationNameTooLong => 'Usa 60 caracteres o menos.';
+
+  @override
+  String get guardianValidationNameInvalid =>
+      'Usa solo letras, espacios, guiones o apóstrofos.';
+
+  @override
+  String get childFormCreateTitle => 'Nuevo perfil';
+
+  @override
+  String get childFormEditTitle => 'Editar perfil';
+
+  @override
+  String get childFormSubtitle =>
+      'Completa la información básica. Solo los campos obligatorios son necesarios.';
+
+  @override
+  String get childFormSectionIdentity => 'Datos del niño o niña';
+
+  @override
+  String get childFormSectionPhoto => 'Foto';
+
+  @override
+  String get childFormSectionBirth => 'Datos de nacimiento';
+
+  @override
+  String get childFormSectionNotes => 'Notas';
+
+  @override
+  String get childFormOptional => 'Opcional';
+
+  @override
+  String get childFormFirstName => 'Nombre';
+
+  @override
+  String get childFormLastName => 'Apellido';
+
+  @override
+  String get childFormDob => 'Fecha de nacimiento';
+
+  @override
+  String get childFormDobHint => 'Selecciona una fecha';
+
+  @override
+  String get childFormSex => 'Sexo';
+
+  @override
+  String get childFormSexFemale => 'Femenino';
+
+  @override
+  String get childFormSexMale => 'Masculino';
+
+  @override
+  String get childFormSexUnspecified => 'No especificado';
+
+  @override
+  String get childFormWeight => 'Peso al nacer (kg)';
+
+  @override
+  String get childFormWeightHint => 'Ej. 3,25';
+
+  @override
+  String get childFormHeight => 'Talla al nacer (cm)';
+
+  @override
+  String get childFormHeightHint => 'Ej. 49';
+
+  @override
+  String get childFormNotes => 'Notas';
+
+  @override
+  String get childFormNotesHint =>
+      'Alergias, indicaciones o algo que quieras recordar.';
+
+  @override
+  String get childFormNotesHelper => 'Máximo 500 caracteres.';
+
+  @override
+  String get childFormPhotoAdd => 'Agregar foto';
+
+  @override
+  String get childFormPhotoChange => 'Cambiar foto';
+
+  @override
+  String get childFormPhotoRemove => 'Quitar foto';
+
+  @override
+  String get childFormPhotoHelper =>
+      'La foto se guarda solo en este dispositivo.';
+
+  @override
+  String get childFormPhotoError =>
+      'No pudimos seleccionar la foto. Inténtalo de nuevo.';
+
+  @override
+  String get childFormPhotoMissing => 'La foto no está disponible.';
+
+  @override
+  String get childFormSaveCreate => 'Crear perfil';
+
+  @override
+  String get childFormSaveEdit => 'Guardar cambios';
+
+  @override
+  String get childFormSaving => 'Guardando...';
+
+  @override
+  String get childFormError =>
+      'No pudimos guardar el perfil. Inténtalo de nuevo.';
+
+  @override
+  String get childFormLocalNote =>
+      'La información se guarda solo en este dispositivo.';
+
+  @override
+  String get childValidationFirstNameRequired => 'Ingresa el nombre.';
+
+  @override
+  String get childValidationLastNameRequired => 'Ingresa el apellido.';
+
+  @override
+  String get childValidationNameTooShort => 'Debe tener al menos 2 caracteres.';
+
+  @override
+  String get childValidationNameTooLong => 'Usa 60 caracteres o menos.';
+
+  @override
+  String get childValidationNameInvalid =>
+      'Usa solo letras, espacios, guiones o apóstrofos.';
+
+  @override
+  String get childValidationDobRequired => 'Selecciona la fecha de nacimiento.';
+
+  @override
+  String get childValidationDobFuture => 'La fecha no puede ser futura.';
+
+  @override
+  String get childValidationDobOutOfRange => 'Ingresa una fecha válida.';
+
+  @override
+  String get childValidationSexRequired => 'Selecciona una opción.';
+
+  @override
+  String get childValidationWeightInvalid =>
+      'Ingresa un peso válido en kilogramos.';
+
+  @override
+  String get childValidationHeightInvalid =>
+      'Ingresa una talla válida en centímetros.';
+
+  @override
+  String get childValidationNotesTooLong => 'Usa 500 caracteres o menos.';
+
+  @override
+  String get childDetailTitle => 'Perfil';
+
+  @override
+  String get childDetailActive => 'Perfil activo';
+
+  @override
+  String get childDetailSelect => 'Usar este perfil';
+
+  @override
+  String get childDetailAge => 'Edad';
+
+  @override
+  String get childDetailBirthTitle => 'Datos de nacimiento';
+
+  @override
+  String get childDetailDob => 'Fecha de nacimiento';
+
+  @override
+  String get childDetailSex => 'Sexo';
+
+  @override
+  String get childDetailWeight => 'Peso al nacer';
+
+  @override
+  String get childDetailHeight => 'Talla al nacer';
+
+  @override
+  String childDetailWeightValue(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String childDetailHeightValue(String value) {
+    return '$value cm';
+  }
+
+  @override
+  String get childDetailNotesTitle => 'Notas';
+
+  @override
+  String get childDetailNoNotes => 'Sin notas.';
+
+  @override
+  String get childDetailNoMeasurements => 'Sin peso ni talla registrados.';
+
+  @override
+  String get childDetailPrivacy =>
+      'Este perfil se guarda solo en este dispositivo.';
+
+  @override
+  String get childDetailEdit => 'Editar perfil';
+
+  @override
+  String get childDetailDelete => 'Eliminar perfil';
+
+  @override
+  String get childDetailNotFoundTitle => 'Perfil no encontrado';
+
+  @override
+  String get childDetailNotFoundBody =>
+      'El perfil pudo haberse eliminado. Vuelve a la lista de tu familia.';
+
+  @override
+  String get childDetailBackToFamily => 'Volver a mi familia';
 
   @override
   String get moduleVaccinationTitle => 'Vacunas';
@@ -467,11 +894,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se habilitará después de la validación lingüística y médica.';
 
   @override
-  String get settingsPrivacyTitle => 'Privacidad en esta etapa';
+  String get settingsPrivacyTitle => 'Privacidad';
 
   @override
   String get settingsPrivacyBody =>
-      'No se solicitan datos de niños o niñas. Solo guardamos en tu dispositivo el avance del onboarding, el tema y el idioma. No se envía información a servidores.';
+      'Los perfiles del cuidador y de los niños o niñas se guardan solo en este dispositivo. No se envían a servidores. Si desinstalas la aplicación, es posible que se pierdan.';
 
   @override
   String get settingsScopeTitle => 'Alcance de la aplicación';

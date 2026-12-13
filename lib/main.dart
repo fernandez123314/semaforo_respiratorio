@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
+import 'core/database/app_database.dart';
+import 'core/database/database_providers.dart';
 import 'core/services/app_settings_controller.dart';
 import 'core/services/preferences_service.dart';
 
@@ -11,6 +13,7 @@ Future<void> main() async {
 
   try {
     final SharedPreferences preferences = await SharedPreferences.getInstance();
+    final AppDatabase database = await AppDatabase.open();
 
     runApp(
       ProviderScope(
@@ -18,6 +21,7 @@ Future<void> main() async {
           preferencesServiceProvider.overrideWithValue(
             SharedPreferencesService(preferences),
           ),
+          appDatabaseProvider.overrideWithValue(database),
         ],
         child: const SemaforoApp(),
       ),

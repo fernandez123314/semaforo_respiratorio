@@ -136,6 +136,12 @@ abstract class AppLocalizations {
   /// **'Cancelar'**
   String get actionCancel;
 
+  /// No description provided for @actionAccept.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptar'**
+  String get actionAccept;
+
   /// No description provided for @actionGoHome.
   ///
   /// In es, this message translates to:
@@ -247,7 +253,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingPrivacyBody.
   ///
   /// In es, this message translates to:
-  /// **'Puedes usar la aplicación sin crear una cuenta. En esta etapa solo guardamos tus preferencias de uso en el dispositivo. Todavía no se solicitan datos de niños o niñas.'**
+  /// **'Puedes usar la aplicación sin crear una cuenta. Los perfiles que crees se guardan solo en este dispositivo y no se envían a servidores.'**
   String get onboardingPrivacyBody;
 
   /// No description provided for @onboardingPrivacyIllustrationSemantics.
@@ -361,14 +367,38 @@ abstract class AppLocalizations {
   /// No description provided for @dashboardChildCardBody.
   ///
   /// In es, this message translates to:
-  /// **'Los perfiles de niños y niñas llegarán en la siguiente etapa. Aquí podrás reunir vacunas, crecimiento y recordatorios.'**
+  /// **'Crea el perfil del cuidador y agrega a los niños y niñas de tu familia. Todo se guarda en este dispositivo.'**
   String get dashboardChildCardBody;
 
   /// No description provided for @dashboardChildCardBadge.
   ///
   /// In es, this message translates to:
-  /// **'Próxima etapa'**
+  /// **'Perfiles locales'**
   String get dashboardChildCardBadge;
+
+  /// No description provided for @dashboardFamilyCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Configurar familia'**
+  String get dashboardFamilyCta;
+
+  /// No description provided for @dashboardFamilyActiveBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil activo'**
+  String get dashboardFamilyActiveBadge;
+
+  /// No description provided for @dashboardFamilyAddChild.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar niño o niña'**
+  String get dashboardFamilyAddChild;
+
+  /// No description provided for @dashboardFamilyError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar los perfiles. Intenta de nuevo.'**
+  String get dashboardFamilyError;
 
   /// No description provided for @dashboardRouteTitle.
   ///
@@ -403,7 +433,7 @@ abstract class AppLocalizations {
   /// No description provided for @dashboardTrustPreferences.
   ///
   /// In es, this message translates to:
-  /// **'Tus preferencias se quedan en tu dispositivo'**
+  /// **'Tus datos se quedan en tu dispositivo'**
   String get dashboardTrustPreferences;
 
   /// No description provided for @dashboardTrustEducation.
@@ -625,44 +655,728 @@ abstract class AppLocalizations {
   /// No description provided for @familySubtitle.
   ///
   /// In es, this message translates to:
-  /// **'Un espacio privado para acompañar a cada niño o niña.'**
+  /// **'Administra los perfiles de tu familia en este dispositivo.'**
   String get familySubtitle;
 
-  /// No description provided for @familyEmptyTitle.
+  /// No description provided for @familyLoading.
   ///
   /// In es, this message translates to:
-  /// **'Perfiles en preparación'**
-  String get familyEmptyTitle;
+  /// **'Cargando tu familia...'**
+  String get familyLoading;
 
-  /// No description provided for @familyEmptyBody.
+  /// No description provided for @familyChildrenSectionTitle.
   ///
   /// In es, this message translates to:
-  /// **'En la siguiente etapa podrás crear un perfil por niño o niña y reunir su historial de vacunas, crecimiento y recordatorios.'**
-  String get familyEmptyBody;
+  /// **'Niños y niñas'**
+  String get familyChildrenSectionTitle;
+
+  /// No description provided for @familyChildrenSectionSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un perfil para verlo o edítalo cuando lo necesites.'**
+  String get familyChildrenSectionSubtitle;
+
+  /// No description provided for @familyAddChild.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar'**
+  String get familyAddChild;
+
+  /// No description provided for @familyNoGuardianTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Comienza con tu perfil'**
+  String get familyNoGuardianTitle;
+
+  /// No description provided for @familyNoGuardianBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Crea un perfil local para organizar la información de tu familia. No necesitas una cuenta ni conexión a internet.'**
+  String get familyNoGuardianBody;
+
+  /// No description provided for @familyNoGuardianCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear perfil del cuidador'**
+  String get familyNoGuardianCta;
+
+  /// No description provided for @familyGuardianRole.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuidador principal'**
+  String get familyGuardianRole;
+
+  /// No description provided for @familyGuardianLocal.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil local'**
+  String get familyGuardianLocal;
+
+  /// No description provided for @familyEditGuardian.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar perfil del cuidador'**
+  String get familyEditGuardian;
+
+  /// No description provided for @familyChildrenEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay perfiles'**
+  String get familyChildrenEmptyTitle;
+
+  /// No description provided for @familyChildrenEmptyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Agrega a un niño o niña para comenzar a organizar su información.'**
+  String get familyChildrenEmptyBody;
+
+  /// No description provided for @familyAddFirstChild.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar el primer perfil'**
+  String get familyAddFirstChild;
+
+  /// No description provided for @familyActiveChild.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil activo'**
+  String get familyActiveChild;
+
+  /// No description provided for @familySelectChild.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccionar'**
+  String get familySelectChild;
+
+  /// No description provided for @familyChildSelected.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora ves el perfil de {name}.'**
+  String familyChildSelected(String name);
+
+  /// No description provided for @familyEditProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get familyEditProfile;
+
+  /// No description provided for @familyDeleteProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar'**
+  String get familyDeleteProfile;
+
+  /// No description provided for @familyDeleteTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar perfil'**
+  String get familyDeleteTitle;
+
+  /// No description provided for @familyDeleteBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminará el perfil de {name} y su foto de este dispositivo. Esta acción no se puede deshacer.'**
+  String familyDeleteBody(String name);
+
+  /// No description provided for @familyDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar perfil'**
+  String get familyDeleteConfirm;
+
+  /// No description provided for @familyDeleteSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'El perfil se eliminó.'**
+  String get familyDeleteSuccess;
+
+  /// No description provided for @familySaveSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Los cambios se guardaron.'**
+  String get familySaveSuccess;
+
+  /// No description provided for @familyCreateSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'El perfil se creó.'**
+  String get familyCreateSuccess;
+
+  /// No description provided for @familyErrorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar tu familia'**
+  String get familyErrorTitle;
+
+  /// No description provided for @familyErrorBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Intenta de nuevo. Los datos guardados en este dispositivo no se modificaron.'**
+  String get familyErrorBody;
 
   /// No description provided for @familyPrivacyTitle.
   ///
   /// In es, this message translates to:
-  /// **'Todavía no se solicitan datos personales'**
+  /// **'Solo en este dispositivo'**
   String get familyPrivacyTitle;
 
   /// No description provided for @familyPrivacyBody.
   ///
   /// In es, this message translates to:
-  /// **'En esta etapa la aplicación solo guarda tus preferencias en el dispositivo. Los datos de menores se incorporarán con controles de privacidad en la siguiente etapa.'**
+  /// **'Los perfiles del cuidador y de los niños o niñas se guardan localmente y no se envían a servidores.'**
   String get familyPrivacyBody;
 
   /// No description provided for @familyBadge.
   ///
   /// In es, this message translates to:
-  /// **'Próxima etapa'**
+  /// **'Solo en este dispositivo'**
   String get familyBadge;
+
+  /// No description provided for @familyNoAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin cuentas ni registro'**
+  String get familyNoAccount;
 
   /// No description provided for @familyIllustrationSemantics.
   ///
   /// In es, this message translates to:
   /// **'Ilustración de dos siluetas bajo un arco protector.'**
   String get familyIllustrationSemantics;
+
+  /// No description provided for @familyAvatarSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto de {name}'**
+  String familyAvatarSemantics(String name);
+
+  /// No description provided for @familyUninstallNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Si desinstalas la aplicación, es posible que estos perfiles se pierdan.'**
+  String get familyUninstallNote;
+
+  /// No description provided for @ageDays.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Recién nacido} =1{1 día} other{{count} días}}'**
+  String ageDays(int count);
+
+  /// No description provided for @ageMonths.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 mes} other{{count} meses}}'**
+  String ageMonths(int count);
+
+  /// No description provided for @ageYears.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 año} other{{count} años}}'**
+  String ageYears(int count);
+
+  /// No description provided for @ageYearsMonths.
+  ///
+  /// In es, this message translates to:
+  /// **'{years, plural, =1{1 año} other{{years} años}} y {months, plural, =1{1 mes} other{{months} meses}}'**
+  String ageYearsMonths(int years, int months);
+
+  /// No description provided for @guardianFormCreateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu perfil'**
+  String get guardianFormCreateTitle;
+
+  /// No description provided for @guardianFormEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar perfil'**
+  String get guardianFormEditTitle;
+
+  /// No description provided for @guardianFormSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Este perfil te identifica como cuidador principal en este dispositivo.'**
+  String get guardianFormSubtitle;
+
+  /// No description provided for @guardianFormIntroTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Un perfil local'**
+  String get guardianFormIntroTitle;
+
+  /// No description provided for @guardianFormIntroBody.
+  ///
+  /// In es, this message translates to:
+  /// **'No pedimos correo, teléfono, documentos ni una cuenta.'**
+  String get guardianFormIntroBody;
+
+  /// No description provided for @guardianFormFirstName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get guardianFormFirstName;
+
+  /// No description provided for @guardianFormLastName.
+  ///
+  /// In es, this message translates to:
+  /// **'Apellido'**
+  String get guardianFormLastName;
+
+  /// No description provided for @guardianFormFirstNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. María'**
+  String get guardianFormFirstNameHint;
+
+  /// No description provided for @guardianFormLastNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. Quispe'**
+  String get guardianFormLastNameHint;
+
+  /// No description provided for @guardianFormSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar perfil'**
+  String get guardianFormSave;
+
+  /// No description provided for @guardianFormSaving.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardando...'**
+  String get guardianFormSaving;
+
+  /// No description provided for @guardianFormError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos guardar el perfil. Inténtalo de nuevo.'**
+  String get guardianFormError;
+
+  /// No description provided for @guardianValidationFirstNameRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa el nombre.'**
+  String get guardianValidationFirstNameRequired;
+
+  /// No description provided for @guardianValidationLastNameRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa el apellido.'**
+  String get guardianValidationLastNameRequired;
+
+  /// No description provided for @guardianValidationNameTooShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Debe tener al menos 2 caracteres.'**
+  String get guardianValidationNameTooShort;
+
+  /// No description provided for @guardianValidationNameTooLong.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa 60 caracteres o menos.'**
+  String get guardianValidationNameTooLong;
+
+  /// No description provided for @guardianValidationNameInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa solo letras, espacios, guiones o apóstrofos.'**
+  String get guardianValidationNameInvalid;
+
+  /// No description provided for @childFormCreateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo perfil'**
+  String get childFormCreateTitle;
+
+  /// No description provided for @childFormEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar perfil'**
+  String get childFormEditTitle;
+
+  /// No description provided for @childFormSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Completa la información básica. Solo los campos obligatorios son necesarios.'**
+  String get childFormSubtitle;
+
+  /// No description provided for @childFormSectionIdentity.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos del niño o niña'**
+  String get childFormSectionIdentity;
+
+  /// No description provided for @childFormSectionPhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto'**
+  String get childFormSectionPhoto;
+
+  /// No description provided for @childFormSectionBirth.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos de nacimiento'**
+  String get childFormSectionBirth;
+
+  /// No description provided for @childFormSectionNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get childFormSectionNotes;
+
+  /// No description provided for @childFormOptional.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional'**
+  String get childFormOptional;
+
+  /// No description provided for @childFormFirstName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get childFormFirstName;
+
+  /// No description provided for @childFormLastName.
+  ///
+  /// In es, this message translates to:
+  /// **'Apellido'**
+  String get childFormLastName;
+
+  /// No description provided for @childFormDob.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de nacimiento'**
+  String get childFormDob;
+
+  /// No description provided for @childFormDobHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona una fecha'**
+  String get childFormDobHint;
+
+  /// No description provided for @childFormSex.
+  ///
+  /// In es, this message translates to:
+  /// **'Sexo'**
+  String get childFormSex;
+
+  /// No description provided for @childFormSexFemale.
+  ///
+  /// In es, this message translates to:
+  /// **'Femenino'**
+  String get childFormSexFemale;
+
+  /// No description provided for @childFormSexMale.
+  ///
+  /// In es, this message translates to:
+  /// **'Masculino'**
+  String get childFormSexMale;
+
+  /// No description provided for @childFormSexUnspecified.
+  ///
+  /// In es, this message translates to:
+  /// **'No especificado'**
+  String get childFormSexUnspecified;
+
+  /// No description provided for @childFormWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso al nacer (kg)'**
+  String get childFormWeight;
+
+  /// No description provided for @childFormWeightHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. 3,25'**
+  String get childFormWeightHint;
+
+  /// No description provided for @childFormHeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Talla al nacer (cm)'**
+  String get childFormHeight;
+
+  /// No description provided for @childFormHeightHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. 49'**
+  String get childFormHeightHint;
+
+  /// No description provided for @childFormNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get childFormNotes;
+
+  /// No description provided for @childFormNotesHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Alergias, indicaciones o algo que quieras recordar.'**
+  String get childFormNotesHint;
+
+  /// No description provided for @childFormNotesHelper.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo 500 caracteres.'**
+  String get childFormNotesHelper;
+
+  /// No description provided for @childFormPhotoAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar foto'**
+  String get childFormPhotoAdd;
+
+  /// No description provided for @childFormPhotoChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar foto'**
+  String get childFormPhotoChange;
+
+  /// No description provided for @childFormPhotoRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar foto'**
+  String get childFormPhotoRemove;
+
+  /// No description provided for @childFormPhotoHelper.
+  ///
+  /// In es, this message translates to:
+  /// **'La foto se guarda solo en este dispositivo.'**
+  String get childFormPhotoHelper;
+
+  /// No description provided for @childFormPhotoError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos seleccionar la foto. Inténtalo de nuevo.'**
+  String get childFormPhotoError;
+
+  /// No description provided for @childFormPhotoMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'La foto no está disponible.'**
+  String get childFormPhotoMissing;
+
+  /// No description provided for @childFormSaveCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear perfil'**
+  String get childFormSaveCreate;
+
+  /// No description provided for @childFormSaveEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar cambios'**
+  String get childFormSaveEdit;
+
+  /// No description provided for @childFormSaving.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardando...'**
+  String get childFormSaving;
+
+  /// No description provided for @childFormError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos guardar el perfil. Inténtalo de nuevo.'**
+  String get childFormError;
+
+  /// No description provided for @childFormLocalNote.
+  ///
+  /// In es, this message translates to:
+  /// **'La información se guarda solo en este dispositivo.'**
+  String get childFormLocalNote;
+
+  /// No description provided for @childValidationFirstNameRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa el nombre.'**
+  String get childValidationFirstNameRequired;
+
+  /// No description provided for @childValidationLastNameRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa el apellido.'**
+  String get childValidationLastNameRequired;
+
+  /// No description provided for @childValidationNameTooShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Debe tener al menos 2 caracteres.'**
+  String get childValidationNameTooShort;
+
+  /// No description provided for @childValidationNameTooLong.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa 60 caracteres o menos.'**
+  String get childValidationNameTooLong;
+
+  /// No description provided for @childValidationNameInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa solo letras, espacios, guiones o apóstrofos.'**
+  String get childValidationNameInvalid;
+
+  /// No description provided for @childValidationDobRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona la fecha de nacimiento.'**
+  String get childValidationDobRequired;
+
+  /// No description provided for @childValidationDobFuture.
+  ///
+  /// In es, this message translates to:
+  /// **'La fecha no puede ser futura.'**
+  String get childValidationDobFuture;
+
+  /// No description provided for @childValidationDobOutOfRange.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa una fecha válida.'**
+  String get childValidationDobOutOfRange;
+
+  /// No description provided for @childValidationSexRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona una opción.'**
+  String get childValidationSexRequired;
+
+  /// No description provided for @childValidationWeightInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa un peso válido en kilogramos.'**
+  String get childValidationWeightInvalid;
+
+  /// No description provided for @childValidationHeightInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa una talla válida en centímetros.'**
+  String get childValidationHeightInvalid;
+
+  /// No description provided for @childValidationNotesTooLong.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa 500 caracteres o menos.'**
+  String get childValidationNotesTooLong;
+
+  /// No description provided for @childDetailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil'**
+  String get childDetailTitle;
+
+  /// No description provided for @childDetailActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil activo'**
+  String get childDetailActive;
+
+  /// No description provided for @childDetailSelect.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar este perfil'**
+  String get childDetailSelect;
+
+  /// No description provided for @childDetailAge.
+  ///
+  /// In es, this message translates to:
+  /// **'Edad'**
+  String get childDetailAge;
+
+  /// No description provided for @childDetailBirthTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos de nacimiento'**
+  String get childDetailBirthTitle;
+
+  /// No description provided for @childDetailDob.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de nacimiento'**
+  String get childDetailDob;
+
+  /// No description provided for @childDetailSex.
+  ///
+  /// In es, this message translates to:
+  /// **'Sexo'**
+  String get childDetailSex;
+
+  /// No description provided for @childDetailWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso al nacer'**
+  String get childDetailWeight;
+
+  /// No description provided for @childDetailHeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Talla al nacer'**
+  String get childDetailHeight;
+
+  /// No description provided for @childDetailWeightValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{value} kg'**
+  String childDetailWeightValue(String value);
+
+  /// No description provided for @childDetailHeightValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{value} cm'**
+  String childDetailHeightValue(String value);
+
+  /// No description provided for @childDetailNotesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get childDetailNotesTitle;
+
+  /// No description provided for @childDetailNoNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin notas.'**
+  String get childDetailNoNotes;
+
+  /// No description provided for @childDetailNoMeasurements.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin peso ni talla registrados.'**
+  String get childDetailNoMeasurements;
+
+  /// No description provided for @childDetailPrivacy.
+  ///
+  /// In es, this message translates to:
+  /// **'Este perfil se guarda solo en este dispositivo.'**
+  String get childDetailPrivacy;
+
+  /// No description provided for @childDetailEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar perfil'**
+  String get childDetailEdit;
+
+  /// No description provided for @childDetailDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar perfil'**
+  String get childDetailDelete;
+
+  /// No description provided for @childDetailNotFoundTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil no encontrado'**
+  String get childDetailNotFoundTitle;
+
+  /// No description provided for @childDetailNotFoundBody.
+  ///
+  /// In es, this message translates to:
+  /// **'El perfil pudo haberse eliminado. Vuelve a la lista de tu familia.'**
+  String get childDetailNotFoundBody;
+
+  /// No description provided for @childDetailBackToFamily.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a mi familia'**
+  String get childDetailBackToFamily;
 
   /// No description provided for @moduleVaccinationTitle.
   ///
@@ -913,13 +1627,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPrivacyTitle.
   ///
   /// In es, this message translates to:
-  /// **'Privacidad en esta etapa'**
+  /// **'Privacidad'**
   String get settingsPrivacyTitle;
 
   /// No description provided for @settingsPrivacyBody.
   ///
   /// In es, this message translates to:
-  /// **'No se solicitan datos de niños o niñas. Solo guardamos en tu dispositivo el avance del onboarding, el tema y el idioma. No se envía información a servidores.'**
+  /// **'Los perfiles del cuidador y de los niños o niñas se guardan solo en este dispositivo. No se envían a servidores. Si desinstalas la aplicación, es posible que se pierdan.'**
   String get settingsPrivacyBody;
 
   /// No description provided for @settingsScopeTitle.

@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/pump_app.dart';
 
 void main() {
-  testWidgets('learn and family tabs render their previews', (
+  testWidgets('learn and family tabs render their content', (
     WidgetTester tester,
   ) async {
     await pumpSemaforoApp(tester, onboardingCompleted: true);
@@ -19,7 +19,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.text('Tu familia'), findsOneWidget);
-    expect(find.text('Perfiles en preparación'), findsOneWidget);
+    expect(find.text('Comienza con tu perfil'), findsOneWidget);
   });
 
   testWidgets('settings switches to dark mode', (WidgetTester tester) async {

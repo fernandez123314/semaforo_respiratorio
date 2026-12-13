@@ -7,15 +7,20 @@ abstract interface class PreferencesService {
   ThemeMode get themeMode;
   Locale get locale;
 
+  /// The last selected child profile. Family records themselves live in SQLite.
+  int? get activeChildId;
+
   Future<void> setOnboardingCompleted({required bool value});
   Future<void> setThemeMode(ThemeMode value);
   Future<void> setLocale(Locale value);
+  Future<void> setActiveChildId(int? value);
 }
 
 /// Small, local-only preferences service.
 ///
-/// Only onboarding progress, appearance and language are stored in Phase 1.
-/// No child or guardian data is collected yet.
+/// Onboarding progress, appearance, language, and the active child selection
+/// are stored here. Guardian and child records live in the local SQLite
+/// database.
 final class SharedPreferencesService implements PreferencesService {
   SharedPreferencesService(this._preferences);
 
@@ -24,6 +29,7 @@ final class SharedPreferencesService implements PreferencesService {
   static const String _onboardingCompletedKey = 'onboarding_completed';
   static const String _themeModeKey = 'theme_mode';
   static const String _localeKey = 'locale';
+  static const String _activeChildIdKey = 'active_child_id';
 
   @override
   bool get onboardingCompleted {
@@ -49,6 +55,9 @@ final class SharedPreferencesService implements PreferencesService {
   }
 
   @override
+  int? get activeChildId => _preferences.getInt(_activeChildIdKey);
+
+  @override
   Future<void> setOnboardingCompleted({required bool value}) {
     return _preferences.setBool(_onboardingCompletedKey, value);
   }
@@ -61,5 +70,13 @@ final class SharedPreferencesService implements PreferencesService {
   @override
   Future<void> setLocale(Locale value) {
     return _preferences.setString(_localeKey, value.languageCode);
+  }
+
+  @override
+  Future<void> setActiveChildId(int? value) {
+    if (value == null) {
+      return _preferences.remove(_activeChildIdKey);
+    }
+    return _preferences.setInt(_activeChildIdKey, value);
   }
 }

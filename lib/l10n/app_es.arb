@@ -9,6 +9,7 @@
   "actionStart": "Comenzar",
   "actionClose": "Cerrar",
   "actionCancel": "Cancelar",
+  "actionAccept": "Aceptar",
   "actionGoHome": "Ir al inicio",
   "actionRetry": "Reintentar",
   "actionSettings": "Abrir ajustes",
@@ -31,7 +32,7 @@
 
   "onboardingPrivacyEyebrow": "SIN CUENTAS NI REGISTRO",
   "onboardingPrivacyTitle": "Privacidad desde el primer paso",
-  "onboardingPrivacyBody": "Puedes usar la aplicación sin crear una cuenta. En esta etapa solo guardamos tus preferencias de uso en el dispositivo. Todavía no se solicitan datos de niños o niñas.",
+  "onboardingPrivacyBody": "Puedes usar la aplicación sin crear una cuenta. Los perfiles que crees se guardan solo en este dispositivo y no se envían a servidores.",
   "onboardingPrivacyIllustrationSemantics": "Ilustración de una familia protegida por un arco.",
   "onboardingAcknowledgment": "Entiendo que esta aplicación es educativa y no reemplaza la valoración de un profesional de salud.",
   "onboardingAcknowledgmentRequired": "Marca la casilla para continuar.",
@@ -61,14 +62,18 @@
   "dashboardSemaphoreRed": "Emergencia",
   "dashboardSemaphoreIllustrationSemantics": "Ilustración del semáforo respiratorio.",
   "dashboardChildCardTitle": "Tu familia, en un solo lugar",
-  "dashboardChildCardBody": "Los perfiles de niños y niñas llegarán en la siguiente etapa. Aquí podrás reunir vacunas, crecimiento y recordatorios.",
-  "dashboardChildCardBadge": "Próxima etapa",
+  "dashboardChildCardBody": "Crea el perfil del cuidador y agrega a los niños y niñas de tu familia. Todo se guarda en este dispositivo.",
+  "dashboardChildCardBadge": "Perfiles locales",
+  "dashboardFamilyCta": "Configurar familia",
+  "dashboardFamilyActiveBadge": "Perfil activo",
+  "dashboardFamilyAddChild": "Agregar niño o niña",
+  "dashboardFamilyError": "No pudimos cargar los perfiles. Intenta de nuevo.",
   "dashboardRouteTitle": "Tu ruta de cuidado",
   "dashboardRouteSubtitle": "Herramientas pensadas para acompañar cada etapa.",
   "dashboardTrustTitle": "Un espacio seguro para aprender",
   "dashboardTrustNoAccount": "Sin cuentas ni registro",
   "dashboardTrustOffline": "Funciona sin conexión",
-  "dashboardTrustPreferences": "Tus preferencias se quedan en tu dispositivo",
+  "dashboardTrustPreferences": "Tus datos se quedan en tu dispositivo",
   "dashboardTrustEducation": "Información educativa, no diagnósticos",
 
   "safetyDisclaimerTitle": "Importante",
@@ -109,13 +114,197 @@
   "learnIllustrationSemantics": "Ilustración de un libro abierto con hojas y formas suaves.",
 
   "familyTitle": "Tu familia",
-  "familySubtitle": "Un espacio privado para acompañar a cada niño o niña.",
-  "familyEmptyTitle": "Perfiles en preparación",
-  "familyEmptyBody": "En la siguiente etapa podrás crear un perfil por niño o niña y reunir su historial de vacunas, crecimiento y recordatorios.",
-  "familyPrivacyTitle": "Todavía no se solicitan datos personales",
-  "familyPrivacyBody": "En esta etapa la aplicación solo guarda tus preferencias en el dispositivo. Los datos de menores se incorporarán con controles de privacidad en la siguiente etapa.",
-  "familyBadge": "Próxima etapa",
+  "familySubtitle": "Administra los perfiles de tu familia en este dispositivo.",
+  "familyLoading": "Cargando tu familia...",
+  "familyChildrenSectionTitle": "Niños y niñas",
+  "familyChildrenSectionSubtitle": "Selecciona un perfil para verlo o edítalo cuando lo necesites.",
+  "familyAddChild": "Agregar",
+  "familyNoGuardianTitle": "Comienza con tu perfil",
+  "familyNoGuardianBody": "Crea un perfil local para organizar la información de tu familia. No necesitas una cuenta ni conexión a internet.",
+  "familyNoGuardianCta": "Crear perfil del cuidador",
+  "familyGuardianRole": "Cuidador principal",
+  "familyGuardianLocal": "Perfil local",
+  "familyEditGuardian": "Editar perfil del cuidador",
+  "familyChildrenEmptyTitle": "Aún no hay perfiles",
+  "familyChildrenEmptyBody": "Agrega a un niño o niña para comenzar a organizar su información.",
+  "familyAddFirstChild": "Agregar el primer perfil",
+  "familyActiveChild": "Perfil activo",
+  "familySelectChild": "Seleccionar",
+  "familyChildSelected": "Ahora ves el perfil de {name}.",
+  "@familyChildSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyEditProfile": "Editar",
+  "familyDeleteProfile": "Eliminar",
+  "familyDeleteTitle": "Eliminar perfil",
+  "familyDeleteBody": "Se eliminará el perfil de {name} y su foto de este dispositivo. Esta acción no se puede deshacer.",
+  "@familyDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyDeleteConfirm": "Eliminar perfil",
+  "familyDeleteSuccess": "El perfil se eliminó.",
+  "familySaveSuccess": "Los cambios se guardaron.",
+  "familyCreateSuccess": "El perfil se creó.",
+  "familyErrorTitle": "No pudimos cargar tu familia",
+  "familyErrorBody": "Intenta de nuevo. Los datos guardados en este dispositivo no se modificaron.",
+  "familyPrivacyTitle": "Solo en este dispositivo",
+  "familyPrivacyBody": "Los perfiles del cuidador y de los niños o niñas se guardan localmente y no se envían a servidores.",
+  "familyBadge": "Solo en este dispositivo",
+  "familyNoAccount": "Sin cuentas ni registro",
   "familyIllustrationSemantics": "Ilustración de dos siluetas bajo un arco protector.",
+  "familyAvatarSemantics": "Foto de {name}",
+  "@familyAvatarSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyUninstallNote": "Si desinstalas la aplicación, es posible que estos perfiles se pierdan.",
+
+  "ageDays": "{count, plural, =0{Recién nacido} =1{1 día} other{{count} días}}",
+  "@ageDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageMonths": "{count, plural, =1{1 mes} other{{count} meses}}",
+  "@ageMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageYears": "{count, plural, =1{1 año} other{{count} años}}",
+  "@ageYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageYearsMonths": "{years, plural, =1{1 año} other{{years} años}} y {months, plural, =1{1 mes} other{{months} meses}}",
+  "@ageYearsMonths": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+
+  "guardianFormCreateTitle": "Tu perfil",
+  "guardianFormEditTitle": "Editar perfil",
+  "guardianFormSubtitle": "Este perfil te identifica como cuidador principal en este dispositivo.",
+  "guardianFormIntroTitle": "Un perfil local",
+  "guardianFormIntroBody": "No pedimos correo, teléfono, documentos ni una cuenta.",
+  "guardianFormFirstName": "Nombre",
+  "guardianFormLastName": "Apellido",
+  "guardianFormFirstNameHint": "Ej. María",
+  "guardianFormLastNameHint": "Ej. Quispe",
+  "guardianFormSave": "Guardar perfil",
+  "guardianFormSaving": "Guardando...",
+  "guardianFormError": "No pudimos guardar el perfil. Inténtalo de nuevo.",
+  "guardianValidationFirstNameRequired": "Ingresa el nombre.",
+  "guardianValidationLastNameRequired": "Ingresa el apellido.",
+  "guardianValidationNameTooShort": "Debe tener al menos 2 caracteres.",
+  "guardianValidationNameTooLong": "Usa 60 caracteres o menos.",
+  "guardianValidationNameInvalid": "Usa solo letras, espacios, guiones o apóstrofos.",
+
+  "childFormCreateTitle": "Nuevo perfil",
+  "childFormEditTitle": "Editar perfil",
+  "childFormSubtitle": "Completa la información básica. Solo los campos obligatorios son necesarios.",
+  "childFormSectionIdentity": "Datos del niño o niña",
+  "childFormSectionPhoto": "Foto",
+  "childFormSectionBirth": "Datos de nacimiento",
+  "childFormSectionNotes": "Notas",
+  "childFormOptional": "Opcional",
+  "childFormFirstName": "Nombre",
+  "childFormLastName": "Apellido",
+  "childFormDob": "Fecha de nacimiento",
+  "childFormDobHint": "Selecciona una fecha",
+  "childFormSex": "Sexo",
+  "childFormSexFemale": "Femenino",
+  "childFormSexMale": "Masculino",
+  "childFormSexUnspecified": "No especificado",
+  "childFormWeight": "Peso al nacer (kg)",
+  "childFormWeightHint": "Ej. 3,25",
+  "childFormHeight": "Talla al nacer (cm)",
+  "childFormHeightHint": "Ej. 49",
+  "childFormNotes": "Notas",
+  "childFormNotesHint": "Alergias, indicaciones o algo que quieras recordar.",
+  "childFormNotesHelper": "Máximo 500 caracteres.",
+  "childFormPhotoAdd": "Agregar foto",
+  "childFormPhotoChange": "Cambiar foto",
+  "childFormPhotoRemove": "Quitar foto",
+  "childFormPhotoHelper": "La foto se guarda solo en este dispositivo.",
+  "childFormPhotoError": "No pudimos seleccionar la foto. Inténtalo de nuevo.",
+  "childFormPhotoMissing": "La foto no está disponible.",
+  "childFormSaveCreate": "Crear perfil",
+  "childFormSaveEdit": "Guardar cambios",
+  "childFormSaving": "Guardando...",
+  "childFormError": "No pudimos guardar el perfil. Inténtalo de nuevo.",
+  "childFormLocalNote": "La información se guarda solo en este dispositivo.",
+  "childValidationFirstNameRequired": "Ingresa el nombre.",
+  "childValidationLastNameRequired": "Ingresa el apellido.",
+  "childValidationNameTooShort": "Debe tener al menos 2 caracteres.",
+  "childValidationNameTooLong": "Usa 60 caracteres o menos.",
+  "childValidationNameInvalid": "Usa solo letras, espacios, guiones o apóstrofos.",
+  "childValidationDobRequired": "Selecciona la fecha de nacimiento.",
+  "childValidationDobFuture": "La fecha no puede ser futura.",
+  "childValidationDobOutOfRange": "Ingresa una fecha válida.",
+  "childValidationSexRequired": "Selecciona una opción.",
+  "childValidationWeightInvalid": "Ingresa un peso válido en kilogramos.",
+  "childValidationHeightInvalid": "Ingresa una talla válida en centímetros.",
+  "childValidationNotesTooLong": "Usa 500 caracteres o menos.",
+
+  "childDetailTitle": "Perfil",
+  "childDetailActive": "Perfil activo",
+  "childDetailSelect": "Usar este perfil",
+  "childDetailAge": "Edad",
+  "childDetailBirthTitle": "Datos de nacimiento",
+  "childDetailDob": "Fecha de nacimiento",
+  "childDetailSex": "Sexo",
+  "childDetailWeight": "Peso al nacer",
+  "childDetailHeight": "Talla al nacer",
+  "childDetailWeightValue": "{value} kg",
+  "@childDetailWeightValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "childDetailHeightValue": "{value} cm",
+  "@childDetailHeightValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "childDetailNotesTitle": "Notas",
+  "childDetailNoNotes": "Sin notas.",
+  "childDetailNoMeasurements": "Sin peso ni talla registrados.",
+  "childDetailPrivacy": "Este perfil se guarda solo en este dispositivo.",
+  "childDetailEdit": "Editar perfil",
+  "childDetailDelete": "Eliminar perfil",
+  "childDetailNotFoundTitle": "Perfil no encontrado",
+  "childDetailNotFoundBody": "El perfil pudo haberse eliminado. Vuelve a la lista de tu familia.",
+  "childDetailBackToFamily": "Volver a mi familia",
 
   "moduleVaccinationTitle": "Vacunas",
   "moduleVaccinationDescription": "Calendario, dosis aplicadas y próximas vacunas.",
@@ -160,8 +349,8 @@
   "settingsQuechua": "Quechua",
   "settingsQuechuaPending": "En validación",
   "settingsQuechuaDescription": "Se habilitará después de la validación lingüística y médica.",
-  "settingsPrivacyTitle": "Privacidad en esta etapa",
-  "settingsPrivacyBody": "No se solicitan datos de niños o niñas. Solo guardamos en tu dispositivo el avance del onboarding, el tema y el idioma. No se envía información a servidores.",
+  "settingsPrivacyTitle": "Privacidad",
+  "settingsPrivacyBody": "Los perfiles del cuidador y de los niños o niñas se guardan solo en este dispositivo. No se envían a servidores. Si desinstalas la aplicación, es posible que se pierdan.",
   "settingsScopeTitle": "Alcance de la aplicación",
   "settingsScopeBody": "Semáforo Respiratorio ofrece información educativa. No diagnostica ni descarta enfermedades y no reemplaza la atención de un profesional de salud.",
   "settingsAboutTitle": "Acerca de",

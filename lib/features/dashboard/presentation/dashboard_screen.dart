@@ -6,7 +6,7 @@ import '../../../core/constants/app_routes.dart';
 import '../../../core/l10n/l10n_extensions.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_section_header.dart';
-import 'widgets/child_profile_empty_card.dart';
+import 'widgets/dashboard_family_card.dart';
 import 'widgets/dashboard_header.dart';
 import 'widgets/module_grid.dart';
 import 'widgets/respiratory_hero_card.dart';
@@ -40,7 +40,7 @@ class DashboardScreen extends StatelessWidget {
                 onExplore: () => context.go(AppRoutes.trafficLight),
               ),
               const SizedBox(height: AppSpacing.md),
-              const ChildProfileEmptyCard(),
+              const DashboardFamilyCard(),
               const SizedBox(height: AppSpacing.xxl),
               AppSectionHeader(
                 title: context.l10n.dashboardRouteTitle,

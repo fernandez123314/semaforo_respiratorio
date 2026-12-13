@@ -6,7 +6,10 @@ import '../core/constants/app_routes.dart';
 import '../core/services/app_settings_controller.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/error/presentation/route_error_screen.dart';
-import '../features/family/presentation/family_empty_screen.dart';
+import '../features/family/presentation/child_detail_screen.dart';
+import '../features/family/presentation/child_form_screen.dart';
+import '../features/family/presentation/family_screen.dart';
+import '../features/family/presentation/guardian_form_screen.dart';
 import '../features/learn/presentation/learn_home_screen.dart';
 import '../features/module_preview/presentation/module_preview_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
@@ -76,12 +79,46 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.family,
                 builder: (BuildContext context, GoRouterState state) {
-                  return const FamilyEmptyScreen();
+                  return const FamilyScreen();
                 },
               ),
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.guardian,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(state, const GuardianFormScreen());
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.childNew,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(state, const ChildFormScreen());
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.childEditPattern,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(
+            state,
+            ChildFormScreen(
+              childId: int.tryParse(state.pathParameters['id'] ?? ''),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.childDetailPattern,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(
+            state,
+            ChildDetailScreen(
+              childId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+            ),
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.settings,

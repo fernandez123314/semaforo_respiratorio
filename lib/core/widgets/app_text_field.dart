@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/app_spacing.dart';
 
@@ -16,11 +17,15 @@ class AppTextField extends StatelessWidget {
     this.textCapitalization = TextCapitalization.sentences,
     this.obscureText = false,
     this.maxLines = 1,
+    this.maxLength,
     this.enabled = true,
     this.readOnly = false,
     this.autofillHints,
+    this.inputFormatters,
+    this.validator,
     this.onChanged,
     this.onSubmitted,
+    this.onTap,
     this.focusNode,
     super.key,
   });
@@ -37,28 +42,36 @@ class AppTextField extends StatelessWidget {
   final TextCapitalization textCapitalization;
   final bool obscureText;
   final int maxLines;
+  final int? maxLength;
   final bool enabled;
   final bool readOnly;
   final Iterable<String>? autofillHints;
+  final List<TextInputFormatter>? inputFormatters;
+  final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
+  final VoidCallback? onTap;
   final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    return TextFormField(
       controller: controller,
       focusNode: focusNode,
       enabled: enabled,
       readOnly: readOnly,
       obscureText: obscureText,
       maxLines: obscureText ? 1 : maxLines,
+      maxLength: maxLength,
       keyboardType: keyboardType,
       textInputAction: textInputAction,
       textCapitalization: textCapitalization,
       autofillHints: autofillHints,
+      inputFormatters: inputFormatters,
+      validator: validator,
       onChanged: onChanged,
-      onSubmitted: onSubmitted,
+      onFieldSubmitted: onSubmitted,
+      onTap: onTap,
       decoration: InputDecoration(
         labelText: label,
         hintText: hintText,

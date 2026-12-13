@@ -3,57 +3,62 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/l10n_extensions.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/widgets/app_badge.dart';
 import '../../../../core/widgets/app_card.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
-class ChildProfileEmptyCard extends StatelessWidget {
-  const ChildProfileEmptyCard({super.key});
+class FamilyPrivacyCard extends StatelessWidget {
+  const FamilyPrivacyCard({super.key});
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
+    final AppLocalizations l10n = context.l10n;
 
     return AppCard(
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      color: scheme.surfaceContainerLow,
+      padding: const EdgeInsets.all(AppSpacing.md),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Container(
-            width: 52,
-            height: 52,
+            width: 36,
+            height: 36,
             decoration: BoxDecoration(
               color: scheme.primaryContainer,
-              borderRadius: BorderRadius.circular(AppRadii.md),
+              borderRadius: BorderRadius.circular(AppRadii.sm),
             ),
             child: Icon(
-              Icons.child_care_rounded,
+              Icons.lock_outline_rounded,
+              size: 19,
               color: scheme.onPrimaryContainer,
-              size: 27,
             ),
           ),
-          const SizedBox(width: AppSpacing.md),
+          const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  context.l10n.dashboardChildCardTitle,
-                  style: theme.textTheme.titleMedium,
+                  l10n.familyPrivacyTitle,
+                  style: theme.textTheme.titleSmall,
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  l10n.familyPrivacyBody,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    height: 1.5,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.xxs),
                 Text(
-                  context.l10n.dashboardChildCardBody,
+                  l10n.familyUninstallNote,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: scheme.onSurfaceVariant,
-                    height: 1.55,
+                    height: 1.5,
+                    fontWeight: FontWeight.w600,
                   ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                AppBadge(
-                  label: context.l10n.dashboardChildCardBadge,
-                  icon: Icons.schedule_rounded,
-                  tone: AppBadgeTone.primary,
                 ),
               ],
             ),

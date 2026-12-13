@@ -21,9 +21,7 @@ linguistic and medical validation.
 
 ## Current status
 
-**Phase 1 — Foundation and premium design**
-
-Implemented in this phase:
+**Phase 1 — Foundation and premium design — completed**
 
 - Feature-first Flutter architecture.
 - Centralized design system with light and dark themes.
@@ -36,18 +34,33 @@ Implemented in this phase:
 - Initial dashboard with custom vector illustrations.
 - Educational traffic-light preview without diagnostic claims.
 - Educational library preview.
-- Family module preview.
-- Clear “in preparation” module screens.
 - Settings for appearance, language, privacy, scope, and app information.
 - Spanish localization through generated ARB resources.
 - Local persistence of onboarding, theme, and language preferences.
 - Unit and widget tests.
 - Android display name and branded splash background.
 
+**Phase 2 — Family and child profiles — completed**
+
+- One local guardian profile with first and last name. No account, email,
+  phone number, or registration is requested.
+- Multiple child profiles with first name, last name, date of birth, sex,
+  optional photo, birth weight, birth height, and notes.
+- Create, view, edit, and delete flows with explicit deletion confirmation.
+- Active child selection that is persisted locally and restored after restart.
+  Deleting the active profile falls back safely to another available profile.
+- Versioned SQLite schema (`sqflite`) with foreign-key enforcement, indexes,
+  and a v1 to v2 migration that preserves existing family data.
+- Repository layer with transactions where required. Guardian deletion is not
+  exposed; the foreign key prevents orphaned children.
+- Optional photos are copied into application-private storage. Shared references
+  are checked before a file is deleted.
+- Pure validation helpers with Spanish messages, including future birth dates
+  and measurement bounds.
+- Unit, repository, controller, and widget tests for the family module.
+
 Not implemented yet:
 
-- Child and guardian profiles.
-- SQLite database.
 - Vaccination calendar and digital vaccination card.
 - Validated clinical content and emergency guidance.
 - Parent education articles.
@@ -65,20 +78,32 @@ simulates records or clinical functionality.
 
 ---
 
-## Privacy implemented in Phase 1
+## Privacy implemented in Phases 1 and 2
 
-Only the following values are stored locally with `shared_preferences`:
+Locally stored with `shared_preferences`:
 
 - Whether onboarding was completed.
 - Selected appearance mode.
 - Selected language.
+- The identifier of the active child profile.
 
-No account is required. No child or guardian data is collected in this phase.
-No data is sent to external servers. The Android release manifest does not request
-network, notification, camera, storage, or location permissions.
+Locally stored in the application SQLite database:
 
-Uninstalling the application removes locally stored preferences unless the
-Android backup system restores them.
+- Guardian first and last name.
+- Child first and last name, date of birth, sex, optional photo path, birth
+  weight, birth height, and notes.
+
+Photos selected by the user are copied into the application's private documents
+directory under `child_photos/`. Original picker paths are never kept as the
+profile photo reference.
+
+No account is required. No data is sent to external servers, and no cloud backup
+is claimed. The Android release manifest does not request network, notification,
+camera, storage, or location permissions. Photo selection uses the platform photo
+picker, which grants access only to the chosen file.
+
+Uninstalling the application may remove locally stored profiles, photos, and
+preferences. Android backup behavior is outside the application's control.
 
 ---
 
@@ -92,9 +117,11 @@ lib/
     router.dart
   core/
     constants/
+    database/
     l10n/
     services/
     theme/
+    utils/
     widgets/
       illustrations/
   features/
@@ -104,6 +131,12 @@ lib/
     traffic_light/
     learn/
     family/
+      application/
+      data/
+        models/
+      domain/
+      presentation/
+        widgets/
     module_preview/
     settings/
     error/
@@ -120,12 +153,19 @@ Key decisions:
 
 - **Riverpod 3** for state management, with small focused providers.
 - **GoRouter** with `StatefulShellRoute.indexedStack` for persistent tab state.
+  Family forms and detail screens are pushed on the root navigator.
 - **Generated ARB localization**; all user-facing strings live in `app_es.arb`.
 - **Design tokens** for color, status, spacing, radii, shadows, and typography.
 - **ThemeExtension** for semantic green, amber, and red educational states.
 - **CustomPainter illustrations** to avoid unverified stock imagery.
-- **No premature data layers**: repositories and database code will be introduced
-  in Phase 2 when real child data exists.
+- **SQLite with `sqflite`** for relational, versioned family data. Writes that
+  affect related rows run inside transactions.
+- **Repository pattern** separating persistence from presentation and
+  application state.
+- **Pure validation and presentation helpers** in the domain layer so they can
+  be tested without widgets.
+- **Application-private photo storage** through an injectable service that can
+  be replaced in tests.
 
 ---
 
@@ -178,7 +218,7 @@ The license text is available at `assets/fonts/OFL.txt`.
 ## Planned phases
 
 1. Foundation and premium design — **completed**
-2. Family and child profiles
+2. Family and child profiles — **completed**
 3. Vaccination
 4. Respiratory traffic light
 5. Parent education and risk factors
@@ -190,7 +230,7 @@ The license text is available at `assets/fonts/OFL.txt`.
 11. Localization and accessibility validation
 12. Final testing and release preparation
 
-Phase 2 requires explicit authorization before work begins.
+Phase 3 requires explicit authorization before work begins.
 
 ---
 
@@ -198,4 +238,3 @@ Phase 2 requires explicit authorization before work begins.
 
 Application code is private and unpublished. Medical and educational content must
 retain its official source, publication date, version, and licensing information
-when added. No government integration or official endorsement is implied.
