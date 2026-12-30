@@ -15,8 +15,10 @@ import '../../../core/widgets/app_page_header.dart';
 import '../../../core/widgets/app_section_header.dart';
 import '../../../core/widgets/illustrations/family_protection_illustration.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../application/child_deletion_outcome.dart';
 import '../application/family_controller.dart';
 import '../application/family_state.dart';
+import '../application/pending_child_photo_cleanup_controller.dart';
 import '../data/models/child_profile.dart';
 import '../data/models/guardian.dart';
 import 'widgets/child_avatar.dart';
@@ -87,11 +89,18 @@ class _FamilyContent extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
     final Guardian? guardian = state.guardian;
+    final List<PendingChildPhotoCleanup> pendingCleanups = ref.watch(
+      pendingChildPhotoCleanupProvider,
+    );
 
     if (guardian == null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          if (pendingCleanups.isNotEmpty) ...<Widget>[
+            _PendingPhotoCleanupSection(pendingCleanups: pendingCleanups),
+            const SizedBox(height: AppSpacing.lg),
+          ],
           const _GuardianSetupCard(),
           const SizedBox(height: AppSpacing.lg),
           const FamilyPrivacyCard(),
@@ -102,6 +111,10 @@ class _FamilyContent extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
+        if (pendingCleanups.isNotEmpty) ...<Widget>[
+          _PendingPhotoCleanupSection(pendingCleanups: pendingCleanups),
+          const SizedBox(height: AppSpacing.lg),
+        ],
         _GuardianSummaryCard(guardian: guardian),
         const SizedBox(height: AppSpacing.xxl),
         AppSectionHeader(
@@ -121,6 +134,123 @@ class _FamilyContent extends ConsumerWidget {
         const SizedBox(height: AppSpacing.xl),
         const FamilyPrivacyCard(),
       ],
+    );
+  }
+}
+
+class _PendingPhotoCleanupSection extends StatelessWidget {
+  const _PendingPhotoCleanupSection({required this.pendingCleanups});
+
+  final List<PendingChildPhotoCleanup> pendingCleanups;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        for (int index = 0; index < pendingCleanups.length; index++) ...<Widget>[
+          if (index > 0) const SizedBox(height: AppSpacing.sm),
+          _PendingPhotoCleanupCard(
+            key: ValueKey<int>(pendingCleanups[index].childId),
+            pending: pendingCleanups[index],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _PendingPhotoCleanupCard extends ConsumerStatefulWidget {
+  const _PendingPhotoCleanupCard({required this.pending, super.key});
+
+  final PendingChildPhotoCleanup pending;
+
+  @override
+  ConsumerState<_PendingPhotoCleanupCard> createState() =>
+      _PendingPhotoCleanupCardState();
+}
+
+class _PendingPhotoCleanupCardState
+    extends ConsumerState<_PendingPhotoCleanupCard> {
+  bool _retrying = false;
+
+  Future<void> _retry() async {
+    if (_retrying) {
+      return;
+    }
+    final AppLocalizations l10n = context.l10n;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    setState(() {
+      _retrying = true;
+    });
+
+    final ChildPhotoCleanupRetryResult result = await ref
+        .read(familyControllerProvider.notifier)
+        .retryVaccinationCardPhotoCleanup(widget.pending.childId);
+
+    if (mounted) {
+      setState(() {
+        _retrying = false;
+      });
+    }
+    if (result.isCompleted) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.familyPendingCleanupSuccess)),
+      );
+    } else if (result.isPending) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.familyPendingCleanupRetryError)),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme scheme = theme.colorScheme;
+    final AppLocalizations l10n = context.l10n;
+
+    return AppCard(
+      borderColor: scheme.error.withValues(alpha: 0.35),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Icon(
+                Icons.warning_amber_rounded,
+                size: 22,
+                color: scheme.error,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  l10n.familyPendingCleanupTitle,
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            l10n.familyPendingCleanupBody,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: scheme.onSurfaceVariant,
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AppButton(
+            label: l10n.familyPendingCleanupRetry,
+            icon: Icons.refresh_rounded,
+            variant: AppButtonVariant.secondary,
+            isLoading: _retrying,
+            onPressed: _retrying ? null : _retry,
+            expand: true,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -348,11 +478,19 @@ class _ChildrenGrid extends ConsumerWidget {
     final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     try {
-      await ref
+      final ChildDeletionResult result = await ref
           .read(familyControllerProvider.notifier)
           .deleteChild(child.id);
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.familyDeleteSuccess)),
+        SnackBar(
+          content: Text(
+            result.isDeleted
+                ? (result.isCleanupPending
+                      ? l10n.familyDeletePendingCleanup
+                      : l10n.familyDeleteSuccess)
+                : l10n.familyErrorBody,
+          ),
+        ),
       );
     } catch (_) {
       messenger.showSnackBar(

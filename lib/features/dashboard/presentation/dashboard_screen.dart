@@ -49,6 +49,10 @@ class DashboardScreen extends StatelessWidget {
               const SizedBox(height: AppSpacing.md),
               ModuleGrid(
                 onModuleTap: (AppModule module) {
+                  if (module.id == vaccinationModule.id) {
+                    context.push(AppRoutes.vaccination);
+                    return;
+                  }
                   context.push(AppRoutes.modulePath(module.id));
                 },
               ),

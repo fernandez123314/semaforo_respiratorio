@@ -14,6 +14,7 @@ import '../../../core/widgets/app_error_state.dart';
 import '../../../core/widgets/app_loader.dart';
 import '../../../core/widgets/app_section_header.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../application/child_deletion_outcome.dart';
 import '../application/family_controller.dart';
 import '../application/family_state.dart';
 import '../data/models/child_profile.dart';
@@ -22,13 +23,37 @@ import '../domain/family_validators.dart';
 import 'widgets/child_avatar.dart';
 import 'widgets/child_delete_dialog.dart';
 
-class ChildDetailScreen extends ConsumerWidget {
+class ChildDetailScreen extends ConsumerStatefulWidget {
   const ChildDetailScreen({required this.childId, super.key});
 
   final int childId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ChildDetailScreen> createState() => _ChildDetailScreenState();
+}
+
+class _ChildDetailScreenState extends ConsumerState<ChildDetailScreen> {
+  bool _returnToFamilyScheduled = false;
+
+  void _scheduleReturnToFamily() {
+    if (_returnToFamilyScheduled) {
+      return;
+    }
+    _returnToFamilyScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go(AppRoutes.family);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     final AsyncValue<FamilyState> family = ref.watch(familyControllerProvider);
 
@@ -64,19 +89,17 @@ class ChildDetailScreen extends ConsumerWidget {
         data: (FamilyState state) {
           ChildProfile? child;
           for (final ChildProfile candidate in state.children) {
-            if (candidate.id == childId) {
+            if (candidate.id == widget.childId) {
               child = candidate;
               break;
             }
           }
 
           if (child == null) {
-            return AppErrorState(
-              title: l10n.childDetailNotFoundTitle,
-              message: l10n.childDetailNotFoundBody,
-              retryLabel: l10n.childDetailBackToFamily,
-              onRetry: () => context.go(AppRoutes.family),
-            );
+            // Never keep presenting a removed child as active; return to the
+            // family list as soon as the refreshed state no longer contains it.
+            _scheduleReturnToFamily();
+            return AppLoader(message: l10n.familyLoading);
           }
 
           return _ChildDetail(
@@ -242,6 +265,49 @@ class _ChildDetail extends ConsumerWidget {
                   ),
                 ),
               ),
+              const SizedBox(height: AppSpacing.xxl),
+              AppSectionHeader(
+                title: l10n.vaccinationTitle,
+                subtitle: l10n.vaccinationChildDetailSubtitle,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              AppCard(
+                color: scheme.surfaceContainerLow,
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Icon(
+                          Icons.vaccines_rounded,
+                          size: 21,
+                          color: scheme.primary,
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Text(
+                            l10n.vaccinationPrivacyBody,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                              height: 1.5,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    AppButton(
+                      label: l10n.vaccinationChildDetailAction,
+                      icon: Icons.vaccines_outlined,
+                      variant: AppButtonVariant.secondary,
+                      onPressed: () => _openVaccination(context, ref),
+                      expand: true,
+                    ),
+                  ],
+                ),
+              ),
               const SizedBox(height: AppSpacing.lg),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -305,6 +371,24 @@ class _ChildDetail extends ConsumerWidget {
     }
   }
 
+  Future<void> _openVaccination(BuildContext context, WidgetRef ref) async {
+    final AppLocalizations l10n = context.l10n;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref
+          .read(familyControllerProvider.notifier)
+          .setActiveChild(child.id);
+      if (!context.mounted) {
+        return;
+      }
+      context.push(AppRoutes.vaccination);
+    } catch (_) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.familyErrorBody)),
+      );
+    }
+  }
+
   Future<void> _deleteChild(BuildContext context, WidgetRef ref) async {
     final bool confirmed = await confirmChildDeletion(context, child);
     if (!confirmed || !context.mounted) {
@@ -314,24 +398,39 @@ class _ChildDetail extends ConsumerWidget {
     final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     try {
-      await ref
+      final ChildDeletionResult result = await ref
           .read(familyControllerProvider.notifier)
           .deleteChild(child.id);
-      if (!context.mounted) {
+      if (result.isFailed) {
+        if (context.mounted) {
+          messenger.showSnackBar(
+            SnackBar(content: Text(l10n.familyErrorBody)),
+          );
+        }
         return;
       }
-      if (context.canPop()) {
-        context.pop();
-      } else {
-        context.go(AppRoutes.family);
+      if (context.mounted) {
+        if (context.canPop()) {
+          context.pop();
+        } else {
+          context.go(AppRoutes.family);
+        }
       }
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.familyDeleteSuccess)),
+        SnackBar(
+          content: Text(
+            result.isCleanupPending
+                ? l10n.familyDeletePendingCleanup
+                : l10n.familyDeleteSuccess,
+          ),
+        ),
       );
     } catch (_) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.familyErrorBody)),
-      );
+      if (context.mounted) {
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.familyErrorBody)),
+        );
+      }
     }
   }
 }

@@ -193,9 +193,8 @@ void main() {
 
     expect(find.text('Datos de nacimiento'), findsOneWidget);
     expect(find.text('Fecha de nacimiento'), findsOneWidget);
-    expect(find.text('Editar perfil'), findsOneWidget);
-
     await _reveal(tester, find.text('Editar perfil'));
+    expect(find.text('Editar perfil'), findsOneWidget);
     await tester.tap(find.text('Editar perfil'));
     await tester.pumpAndSettle();
 
@@ -206,6 +205,11 @@ void main() {
     await tester.pumpAndSettle();
     await _dismissSnackBar(tester);
 
+    final ScrollableState scrollable = tester.state<ScrollableState>(
+      find.byType(Scrollable).first,
+    );
+    scrollable.position.jumpTo(scrollable.position.minScrollExtent);
+    await tester.pumpAndSettle();
     expect(find.text('Ana María Quispe'), findsWidgets);
     expect(tester.takeException(), isNull);
   });

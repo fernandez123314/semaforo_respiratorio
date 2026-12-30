@@ -39,7 +39,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('module tile opens the preview screen', (
+  testWidgets('vaccination tile opens the CP5 read-only overview', (
     WidgetTester tester,
   ) async {
     await pumpSemaforoApp(tester, onboardingCompleted: true);
@@ -49,7 +49,21 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
+    expect(find.text('Primero elige un perfil'), findsOneWidget);
+    expect(find.text('Ir a Familia'), findsOneWidget);
+    expect(find.text('En preparación'), findsNothing);
+  });
+
+  testWidgets('other module tile keeps the preview screen', (
+    WidgetTester tester,
+  ) async {
+    await pumpSemaforoApp(tester, onboardingCompleted: true);
+
+    await tester.scrollUntilVisible(find.text('Crecimiento'), 300);
+    await tester.tap(find.text('Crecimiento'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
     expect(find.text('En preparación'), findsWidgets);
-    expect(find.text('Vacunas'), findsWidgets);
   });
 }

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:semaforo_respiratorio/app/app.dart';
 import 'package:semaforo_respiratorio/core/database/app_database.dart';
@@ -57,6 +58,7 @@ Future<TestAppHarness> pumpSemaforoApp(
   AppDatabase? database,
   PhotoStorage? photoStorage,
   Map<String, Object> initialPreferences = const <String, Object>{},
+  List<Override> overrides = const <Override>[],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -92,6 +94,7 @@ Future<TestAppHarness> pumpSemaforoApp(
         ),
         appDatabaseProvider.overrideWithValue(appDatabase),
         photoStorageProvider.overrideWithValue(storage),
+        ...overrides,
       ],
       child: const SemaforoApp(),
     ),

@@ -16,14 +16,25 @@ import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/shell/presentation/app_shell.dart';
 import '../features/traffic_light/presentation/traffic_light_preview_screen.dart';
+import '../features/vaccination/presentation/professional_review_screen.dart';
+import '../features/vaccination/presentation/vaccination_calendar_screen.dart';
+import '../features/vaccination/presentation/vaccination_card_photo_preview_screen.dart';
+import '../features/vaccination/presentation/vaccination_card_photos_screen.dart';
+import '../features/vaccination/presentation/vaccination_dose_detail_screen.dart';
+import '../features/vaccination/presentation/vaccination_history_screen.dart';
+import '../features/vaccination/presentation/vaccination_overview_screen.dart';
+import '../features/vaccination/presentation/vaccination_record_form_screen.dart';
+import '../features/vaccination/presentation/vaccination_sources_screen.dart';
 
 final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
-  final bool onboardingCompleted = ref.read(
-    appSettingsProvider,
-  ).onboardingCompleted;
+  final bool onboardingCompleted = ref
+      .read(appSettingsProvider)
+      .onboardingCompleted;
 
   final GoRouter router = GoRouter(
-    initialLocation: onboardingCompleted ? AppRoutes.home : AppRoutes.onboarding,
+    initialLocation: onboardingCompleted
+        ? AppRoutes.home
+        : AppRoutes.onboarding,
     errorBuilder: (BuildContext context, GoRouterState state) {
       return const RouteErrorScreen();
     },
@@ -124,6 +135,88 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.settings,
         pageBuilder: (BuildContext context, GoRouterState state) {
           return _slidePage(state, const SettingsScreen());
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.vaccination,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(state, const VaccinationOverviewScreen());
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.vaccinationCardPhotos,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(state, const VaccinationCardPhotosScreen());
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.vaccinationCardPhotoPattern,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(
+            state,
+            VaccinationCardPhotoPreviewScreen(
+              attachmentId:
+                  int.tryParse(state.pathParameters['attachmentId'] ?? '') ??
+                  0,
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.vaccinationCalendar,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(state, const VaccinationCalendarScreen());
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.vaccinationDosePattern,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(
+            state,
+            VaccinationDoseDetailScreen(
+              doseId: state.pathParameters['doseId'] ?? '',
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.vaccinationRecordNew,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(
+            state,
+            VaccinationRecordFormScreen(
+              doseId: state.uri.queryParameters['doseId'],
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.vaccinationRecordEditPattern,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(
+            state,
+            VaccinationRecordFormScreen(
+              recordId: int.tryParse(state.pathParameters['recordId'] ?? ''),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.vaccinationHistory,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(state, const VaccinationHistoryScreen());
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.vaccinationSources,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(state, const VaccinationSourcesScreen());
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.vaccinationReview,
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return _slidePage(state, const ProfessionalReviewScreen());
         },
       ),
       GoRoute(

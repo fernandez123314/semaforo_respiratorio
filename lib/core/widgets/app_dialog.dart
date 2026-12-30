@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_radii.dart';
 import '../theme/app_spacing.dart';
 
-class AppDialog extends StatelessWidget {
+class AppDialog extends StatefulWidget {
   const AppDialog({
     required this.title,
     required this.message,
@@ -42,16 +42,32 @@ class AppDialog extends StatelessWidget {
   }
 
   @override
+  State<AppDialog> createState() => _AppDialogState();
+}
+
+class _AppDialogState extends State<AppDialog> {
+  bool _resolved = false;
+
+  void _resolve(bool value) {
+    // Repeated taps on the same dialog must never pop the route underneath.
+    if (_resolved) {
+      return;
+    }
+    _resolved = true;
+    Navigator.of(context).pop(value);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
 
     return AlertDialog(
       insetPadding: const EdgeInsets.all(AppSpacing.xl),
-      title: Text(title, style: theme.textTheme.titleLarge),
+      title: Text(widget.title, style: theme.textTheme.titleLarge),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
         child: Text(
-          message,
+          widget.message,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -64,25 +80,25 @@ class AppDialog extends StatelessWidget {
         AppSpacing.lg,
       ),
       actions: <Widget>[
-        if (cancelLabel != null)
+        if (widget.cancelLabel != null)
           TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(cancelLabel!),
+            onPressed: () => _resolve(false),
+            child: Text(widget.cancelLabel!),
           ),
         FilledButton(
-          onPressed: () => Navigator.of(context).pop(true),
+          onPressed: () => _resolve(true),
           style: FilledButton.styleFrom(
-            backgroundColor: isDestructive
+            backgroundColor: widget.isDestructive
                 ? theme.colorScheme.error
                 : theme.colorScheme.primary,
-            foregroundColor: isDestructive
+            foregroundColor: widget.isDestructive
                 ? theme.colorScheme.onError
                 : theme.colorScheme.onPrimary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppRadii.md),
             ),
           ),
-          child: Text(confirmLabel),
+          child: Text(widget.confirmLabel),
         ),
       ],
     );

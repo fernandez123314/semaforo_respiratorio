@@ -1,0 +1,42 @@
+STAGE A2 — FINALIZE THE SEMÁFORO RESPIRATORIO PHASE 3 PLAN (NO IMPLEMENTATION)
+
+Read:
+- docs/phase3/PHASE3_VACCINATION_REFERENCE.md
+- docs/phase3/Manual_Tecnico_Pai_2022.pdf
+- the previous Stage A report, if present.
+
+The Phase 2 project must be preserved. This is planning only. Do not edit/create/delete files, install packages, run code generators, migrate the DB, change Git state, commit, or start Stage B.
+
+SOURCE FIDELITY IS MANDATORY:
+- Reproduce Table No. 3 exactly.
+- Antipolio IPV and Antipolio OPV are separate vaccines everywhere.
+- IPV rows are exactly: Primera (2 months), Tercera (6 months).
+- OPV rows are exactly: Segunda (4 months), Cuarta (18 months), Quinta (4 years).
+- Do not invent IPV Segunda or OPV Primera. Do not renumber.
+- Pentavalente remains separate with five rows.
+- Preserve exact original names, dose labels, age strings, intervals and considerations in source fields. Normalized rules must be separate and identified as interpretations.
+- Preserve the entire table in the reference layer. Do not place adolescent/adult rows into the 0–59-month child calendar by default.
+
+Re-audit the current repository instead of trusting the old audit. Correct the prior Stage A proposal where it conflicts with the manual. Produce:
+1. Corrected architecture plan.
+2. Full source-to-data traceability matrix for every Table No. 3 row, including page, exact vaccine, dose label, age, interval, considerations, verification status and calculation permission.
+3. Discrepancy list against previous Stage A.
+4. Official regulatory verification table: URL, issuing body, publication/effective date, confirmed point, unknowns, impact on active schedule. Separate effective rules from announcements/campaigns/news.
+5. Additive SQLite v2→v3 schema/migration plan preserving all Phase 2 records and photos.
+6. Date-only deterministic status policy; no invented overdue windows or catch-up rules.
+7. UI/routes, active-child integration, private card-image storage, privacy, accessibility and tests.
+8. User decisions still requiring approval.
+9. Exact Stage B file placement and commands, without executing them.
+
+Medical boundaries:
+- The 2022 manual is the supplied base source, not proof that no later official rule exists.
+- 2027 changes stay informational, inactive and dose-free until an official operational publication and effective date are verified and the user approves.
+- Never infer missing IPV/OPV doses or invent product-specific maximum ages.
+- No automated catch-up in Phase 3.
+- Rows with unverified calculation rules are needs_review and cannot drive due/overdue calculations.
+- Unknown/estimated dates are allowed only as clearly flagged records and cannot anchor subsequent interval calculations.
+- No protected percentage, diagnosis, prescription or claim of official verification.
+
+End exactly with:
+“Stage A2 complete — no files modified — awaiting user approval.”
+Do not ask for the PDF again; it is in the path above.
